@@ -44,6 +44,8 @@
                     <div>
                         <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
                         <input type="tel" id="phone" placeholder="079 121 2348"
+                            pattern="0[0-9]{9}" maxlength="10"
+                            title="Enter a 10-digit number starting with 0, e.g. 0791212348"
                             class="w-full h-12 rounded-lg border border-gray-300 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#d35400] focus:border-transparent"
                             required>
                     </div>
@@ -58,6 +60,8 @@
                     <div>
                         <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
                         <input type="password" id="password" placeholder="Create a password"
+                            minlength="8"
+                            title="Password must be at least 8 characters"
                             class="w-full h-12 rounded-lg border border-gray-300 px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#d35400] focus:border-transparent"
                             required>
                     </div>
@@ -91,7 +95,7 @@
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
 
         const supabaseUrl = 'https://yjwtmuitoptjsiamkryo.supabase.co'
-const supabaseKey = 'sb_publishable_fvExjcXsRoXFFHTPyCSJ4Q_OmOb-FtL'
+        const supabaseKey = 'sb_publishable_fvExjcXsRoXFFHTPyCSJ4Q_OmOb-FtL'
         const supabase = createClient(supabaseUrl, supabaseKey)
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -110,6 +114,23 @@ const supabaseKey = 'sb_publishable_fvExjcXsRoXFFHTPyCSJ4Q_OmOb-FtL'
 
                 if (!fullname.value || !phone.value || !email.value || !password.value) {
                     alert('Please fill in all fields')
+                    return
+                }
+
+                const phoneDigits = phone.value.replace(/\D/g, '')
+                if (!/^0\d{9}$/.test(phoneDigits)) {
+                    alert('Please enter a valid 10-digit phone number starting with 0')
+                    return
+                }
+
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                if (!emailPattern.test(email.value)) {
+                    alert('Please enter a valid email address')
+                    return
+                }
+
+                if (password.value.length < 8) {
+                    alert('Password must be at least 8 characters')
                     return
                 }
 
