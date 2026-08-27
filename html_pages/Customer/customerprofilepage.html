@@ -5,182 +5,248 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Customer Profile</title>
-	<!-- Font Awesome -->
+
+	<script>
+		const user = localStorage.getItem("user");
+		if (!user) {
+			window.location.href = "../../login.html";
+		}
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-		integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
 		crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<!-- Tailwind CSS CDN -->
 	<script src="https://cdn.tailwindcss.com"></script>
-	<!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					fontFamily: {
+						serif: ['Fraunces', 'serif'],
+						sans: ['Inter', 'sans-serif'],
+					},
+					colors: {
+						brand: '#D35400',
+						apricot: '#F0B685',
+						tomato: '#C93638',
+						sky: '#62C4DA',
+						ink: '#2A2A26',
+					}
+				}
+			}
+		}
+	</script>
 </head>
 
-<body class="bg-gray-100 font-sans text-gray-800">
+<body class="bg-white font-sans">
 
-	<!-- Sidebar unchanged -->
-	<nav class="fixed top-0 left-0 h-full w-56 bg-orange-600 flex flex-col justify-between py-6">
+	<!-- Sidebar Toggle Button -->
+	<button id="sidebarToggle"
+		class="fixed top-6 left-6 z-50 w-10 h-10 bg-white border border-ink/10 rounded-lg shadow-sm flex items-center justify-center text-ink hover:bg-ink/5 transition">
+		<i class="fa-solid fa-bars"></i>
+	</button>
+
+	<!-- Sidebar -->
+	<nav id="sidebar" class="fixed top-0 left-0 h-full w-60 bg-apricot flex flex-col justify-between py-8 transition-transform duration-300 ease-in-out z-40">
 		<div>
-			<!-- Logo -->
-			<div class="flex justify-center mb-6">
-				<img src="../../images/BarDeli Logo (White).png" class="h-24 w-auto" alt="Logo">
+			<div class="flex justify-center mb-10 mt-8">
+				<img src="../../images/BarDeli Logo (Black).png" class="h-14 w-auto" alt="Logo">
 			</div>
-			<!-- Navigation Links -->
-			<div class="flex flex-col space-y-2">
-				<a href="customerhomepage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-					<i class="fa-regular fa-house"></i> Home
+			<div class="flex flex-col space-y-1 px-4">
+				<a href="customerhomepage.html" class="flex items-center gap-3 px-4 py-3 text-ink/70 font-semibold rounded-lg hover:bg-white/40 hover:text-ink transition">
+					<i class="fa-regular fa-house w-4 text-sky"></i> Home
 				</a>
-				<a href="customerbookingpage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-					<i class="fa-regular fa-calendar"></i> Booking
+				<a href="customerbookingpage.html" class="flex items-center gap-3 px-4 py-3 text-ink/70 font-semibold rounded-lg hover:bg-white/40 hover:text-ink transition">
+					<i class="fa-regular fa-calendar w-4 text-sky"></i> Booking
 				</a>
-				<a href="customernotificationspage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-					<i class="fa-regular fa-bell"></i> Notifications
+				<a href="customernotificationspage.html" class="flex items-center gap-3 px-4 py-3 text-ink/70 font-semibold rounded-lg hover:bg-white/40 hover:text-ink transition">
+					<i class="fa-regular fa-bell w-4 text-sky"></i> Notifications
 				</a>
-				<a href="customerprofilepage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded bg-orange-800">
-					<i class="fa-regular fa-user"></i> Profile
+				<a href="customerprofilepage.html" class="flex items-center gap-3 px-4 py-3 text-ink font-semibold rounded-lg bg-white/60">
+					<i class="fa-regular fa-user w-4 text-sky"></i> Profile
 				</a>
 			</div>
 		</div>
-		<!-- Logout -->
-		<div class="flex justify-center">
-			<a href="../../index.html"
-				class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-				<i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
-			</a>
+		<div class="px-4">
+			<button onclick="window.location.href='../../index.html'" class="w-full flex items-center gap-3 px-4 py-3 text-ink/50 font-semibold rounded-lg hover:bg-white/40 hover:text-ink/80 transition">
+				<i class="fa-solid fa-arrow-right-from-bracket w-4 text-sky"></i> Logout
+			</button>
 		</div>
 	</nav>
 
 	<!-- Main Content -->
-	<main class="ml-56 p-10 min-h-screen">
-		<!-- Header -->
-		<div class="mb-8">
-			<h1 class="text-4xl font-extrabold text-gray-800">Profile</h1>
-			<p class="text-sm font-medium text-gray-500 mt-2">Manage your account information</p>
+	<main id="mainContent" class="px-12 py-12 max-w-3xl transition-all duration-300 ease-in-out ml-60">
+		<div class="mb-10 pl-14">
+			<p class="text-brand text-sm font-semibold tracking-widest uppercase mb-2">Account</p>
+			<h1 class="font-serif text-4xl font-semibold text-ink">Your Profile</h1>
+			<p class="text-ink/50 mt-2">Your saved account details.</p>
 		</div>
-		
-		<div class="max-w-3xl  bg-white rounded-2xl shadow-lg p-8">
-			<form class="space-y-8">
-				<!-- Full Name -->
-				<div>
-					<label for="profile-fullname" class="block font-semibold mb-2 text-gray-700">Full Name</label>
-					<div class="relative">
-						<i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-orange-600"></i>
-						<input id="profile-fullname" type="text" placeholder="Your full name"
-							class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 text-gray-800" />
+
+		<div class="bg-white rounded-2xl shadow-[0_2px_20px_rgba(42,42,38,0.08)] border border-ink/5 p-8">
+
+			<!-- VIEW MODE -->
+			<div id="viewMode">
+				<div class="space-y-6">
+					<div>
+						<p class="text-ink/40 text-xs font-semibold tracking-widest uppercase mb-1">Full Name</p>
+						<p id="view-fullname" class="text-lg text-ink font-medium">—</p>
+					</div>
+					<div>
+						<p class="text-ink/40 text-xs font-semibold tracking-widest uppercase mb-1">Email</p>
+						<p id="view-email" class="text-lg text-ink font-medium">—</p>
+					</div>
+					<div>
+						<p class="text-ink/40 text-xs font-semibold tracking-widest uppercase mb-1">Phone</p>
+						<p id="view-phone" class="text-lg text-ink font-medium">—</p>
 					</div>
 				</div>
+				<button id="editBtn"
+					class="mt-8 bg-brand text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-[#b8460a] transition">
+					<i class="fa-solid fa-pen mr-1.5"></i> Edit Profile
+				</button>
+			</div>
 
-				<!-- Email -->
+			<!-- EDIT MODE (hidden by default) -->
+			<form id="editForm" class="space-y-6 hidden">
 				<div>
-					<label for="profile-email" class="block font-semibold mb-2 text-gray-700">Email</label>
-					<div class="relative">
-						<i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-orange-600"></i>
-						<input id="profile-email" type="email" placeholder="you@example.com"
-							class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 text-gray-800" />
-					</div>
+					<label for="edit-fullname" class="block text-sm font-semibold text-ink/70 mb-1">Full Name</label>
+					<input id="edit-fullname" type="text"
+						class="w-full h-12 rounded-lg border border-ink/15 px-4 text-ink focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent">
+				</div>
+				<div>
+					<label for="edit-email" class="block text-sm font-semibold text-ink/70 mb-1">Email</label>
+					<input id="edit-email" type="email" disabled
+						class="w-full h-12 rounded-lg border border-ink/10 px-4 text-ink/40 bg-ink/5 cursor-not-allowed">
+					<p class="text-xs text-ink/40 mt-1">Email changes aren't supported here yet.</p>
+				</div>
+				<div>
+					<label for="edit-phone" class="block text-sm font-semibold text-ink/70 mb-1">Phone</label>
+					<input id="edit-phone" type="tel"
+						class="w-full h-12 rounded-lg border border-ink/15 px-4 text-ink focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent">
 				</div>
 
-				<!-- Phone -->
-				<div>
-					<label for="profile-phone" class="block font-semibold mb-2 text-gray-700">Phone</label>
-					<div class="relative">
-						<i class="fa-solid fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-orange-600"></i>
-						<input id="profile-phone" type="tel" placeholder="+27 600 000 000"
-							class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 text-gray-800" />
-					</div>
-				</div>
-
-				<p class="text-sm text-gray-500">* The placeholder text shows your current information. Edit fields
-					below and click Save to update.</p>
-
-				<div>
+				<div class="flex gap-3 pt-2">
 					<button type="submit"
-						class="w-full bg-orange-600 text-white font-bold py-3 rounded-lg hover:bg-orange-700 transition">
+						class="bg-brand text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-[#b8460a] transition">
 						Save Changes
+					</button>
+					<button type="button" id="cancelBtn"
+						class="bg-ink/5 text-ink font-semibold px-6 py-2.5 rounded-lg hover:bg-ink/10 transition">
+						Cancel
 					</button>
 				</div>
 			</form>
 		</div>
 	</main>
 
-	<!-- JS -->
+	<script>
+		const sidebar = document.getElementById('sidebar');
+		const mainContent = document.getElementById('mainContent');
+		const toggleBtn = document.getElementById('sidebarToggle');
+		let isOpen = true;
+
+		toggleBtn.addEventListener('click', () => {
+			isOpen = !isOpen;
+			if (isOpen) {
+				sidebar.classList.remove('-translate-x-full');
+				mainContent.classList.add('ml-60');
+			} else {
+				sidebar.classList.add('-translate-x-full');
+				mainContent.classList.remove('ml-60');
+			}
+		});
+	</script>
+
 	<script type="module">
 		import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-		const supabaseUrl = 'https://fawlfsukrqrucrrxrjvq.supabase.co'
-		const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhd2xmc3VrcnFydWNycnhyanZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU0MzU2OTUsImV4cCI6MjA3MTAxMTY5NX0.KGH5SAJvCEhnz3NHdp6LeMgCvZp-nP1Tj6oIL32J6K8'
+		const supabaseUrl = 'https://yjwtmuitoptjsiamkryo.supabase.co';
+		const supabaseKey = 'sb_publishable_fvExjcXsRoXFFHTPyCSJ4Q_OmOb-FtL';
 		const supabase = createClient(supabaseUrl, supabaseKey);
 
-		async function loadUserProfile() {
-			const userData = JSON.parse(localStorage.getItem("user"));
-			if (!userData) {
-				console.error("No user data found in localStorage.");
-				return;
-			}
+		const viewMode = document.getElementById("viewMode");
+		const editForm = document.getElementById("editForm");
+		const editBtn = document.getElementById("editBtn");
+		const cancelBtn = document.getElementById("cancelBtn");
 
-			const userId = userData.id;
+		function renderView(userData) {
+			const fullname = `${userData.first_name || ""} ${userData.last_name || ""}`.trim() || "—";
+			document.getElementById("view-fullname").textContent = fullname;
+			document.getElementById("view-email").textContent = userData.email || "—";
+			document.getElementById("view-phone").textContent = userData.phone || "—";
+
+			document.getElementById("edit-fullname").value = fullname === "—" ? "" : fullname;
+			document.getElementById("edit-email").value = userData.email || "";
+			document.getElementById("edit-phone").value = userData.phone || "";
+		}
+
+		function getStoredUser() {
+			return JSON.parse(localStorage.getItem("user"));
+		}
+
+		async function loadUserProfile() {
+			const userData = getStoredUser();
+			if (!userData) return;
 
 			const { data, error } = await supabase
-				.from("customerAccounts")
-				.select("fullname, email, phone")
-				.eq("userid", parseInt(userId))
+				.from("users")
+				.select("first_name, last_name, phone")
+				.eq("id", userData.id)
 				.single();
 
 			if (error) {
 				console.error("Error fetching user profile:", error);
+				renderView(userData); // fall back to localStorage data
 				return;
 			}
 
-			document.getElementById("profile-fullname").placeholder = data.fullname || "";
-			document.getElementById("profile-email").placeholder = data.email || "";
-			document.getElementById("profile-phone").placeholder = data.phone || "";
+			renderView({ ...data, email: userData.email });
 		}
 
-		document.querySelector("form").addEventListener("submit", async (e) => {
+		editBtn.addEventListener("click", () => {
+			viewMode.classList.add("hidden");
+			editForm.classList.remove("hidden");
+		});
+
+		cancelBtn.addEventListener("click", () => {
+			editForm.classList.add("hidden");
+			viewMode.classList.remove("hidden");
+		});
+
+		editForm.addEventListener("submit", async (e) => {
 			e.preventDefault();
 
-			const userData = JSON.parse(localStorage.getItem("user"));
-			if (!userData) {
-				alert("No user logged in.");
-				return;
-			}
+			const userData = getStoredUser();
+			if (!userData) return;
 
-			const userId = userData.id;
-
-			const fullname = document.getElementById("profile-fullname").value.trim();
-			const email = document.getElementById("profile-email").value.trim();
-			const phone = document.getElementById("profile-phone").value.trim();
-
-			const updates = {};
-			if (fullname) updates.fullname = fullname;
-			if (email) updates.email = email;
-			if (phone) updates.phone = phone;
-
-			if (Object.keys(updates).length === 0) {
-				alert("No changes made.");
-				return;
-			}
+			const fullnameInput = document.getElementById("edit-fullname").value.trim();
+			const phone = document.getElementById("edit-phone").value.trim();
+			const [first_name, ...rest] = fullnameInput.split(" ");
+			const last_name = rest.join(" ");
 
 			const { error } = await supabase
-				.from("customerAccounts")
-				.update(updates)
-				.eq("userid", parseInt(userId));
+				.from("users")
+				.update({ first_name, last_name, phone })
+				.eq("id", userData.id);
 
 			if (error) {
 				console.error("Error updating profile:", error);
 				alert("Failed to update profile.");
-			} else {
-				alert("Profile updated successfully!");
-				loadUserProfile();
-				document.getElementById("profile-fullname").value = "";
-				document.getElementById("profile-email").value = "";
-				document.getElementById("profile-phone").value = "";
+				return;
 			}
+
+			const updatedUser = { ...userData, first_name, last_name, phone };
+			localStorage.setItem("user", JSON.stringify(updatedUser));
+
+			renderView({ first_name, last_name, phone, email: userData.email });
+			editForm.classList.add("hidden");
+			viewMode.classList.remove("hidden");
+			alert("Profile updated successfully!");
 		});
 
-		window.addEventListener("load", loadUserProfile);
+		loadUserProfile();
 	</script>
 </body>
 
