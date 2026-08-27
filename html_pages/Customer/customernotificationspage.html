@@ -5,147 +5,195 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Notifications</title>
+
+	<script>
+		const user = localStorage.getItem("user");
+		if (!user) {
+			window.location.href = "../../login.html";
+		}
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 	<script src="https://cdn.tailwindcss.com"></script>
-	<!--Font Awesome-->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
 		crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					fontFamily: {
+						serif: ['Fraunces', 'serif'],
+						sans: ['Inter', 'sans-serif'],
+					},
+					colors: {
+						brand: '#D35400',
+						apricot: '#F0B685',
+						tomato: '#C93638',
+						sky: '#62C4DA',
+						ink: '#2A2A26',
+					}
+				}
+			}
+		}
+	</script>
 </head>
 
-<body class="bg-gray-50 font-sans">
-	<!-- Sidebar unchanged -->
-	<nav class="fixed top-0 left-0 h-full w-56 bg-orange-600 flex flex-col justify-between py-6">
+<body class="bg-white font-sans">
+
+	<!-- Sidebar Toggle Button -->
+	<button id="sidebarToggle"
+		class="fixed top-6 left-6 z-50 w-10 h-10 bg-white border border-ink/10 rounded-lg shadow-sm flex items-center justify-center text-ink hover:bg-ink/5 transition">
+		<i class="fa-solid fa-bars"></i>
+	</button>
+
+	<!-- Sidebar -->
+	<nav id="sidebar" class="fixed top-0 left-0 h-full w-60 bg-apricot flex flex-col justify-between py-8 transition-transform duration-300 ease-in-out z-40">
 		<div>
-			<!-- Logo -->
-			<div class="flex justify-center mb-6">
-				<img src="../../images/BarDeli Logo (White).png" class="h-24 w-auto" alt="Logo">
+			<div class="flex justify-center mb-10 mt-8">
+				<img src="../../images/BarDeli Logo (Black).png" class="h-14 w-auto" alt="Logo">
 			</div>
-			<!-- Navigation Links -->
-			<div class="flex flex-col space-y-2">
-				<a href="customerhomepage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-					<i class="fa-regular fa-house"></i> Home
+			<div class="flex flex-col space-y-1 px-4">
+				<a href="customerhomepage.html" class="flex items-center gap-3 px-4 py-3 text-ink/70 font-semibold rounded-lg hover:bg-white/40 hover:text-ink transition">
+					<i class="fa-regular fa-house w-4 text-sky"></i> Home
 				</a>
-				<a href="customerbookingpage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-					<i class="fa-regular fa-calendar"></i> Booking
+				<a href="customerbookingpage.html" class="flex items-center gap-3 px-4 py-3 text-ink/70 font-semibold rounded-lg hover:bg-white/40 hover:text-ink transition">
+					<i class="fa-regular fa-calendar w-4 text-sky"></i> Booking
 				</a>
-				<a href="customernotificationspage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded bg-orange-800">
-					<i class="fa-regular fa-bell"></i> Notifications
+				<a href="customernotificationspage.html" class="flex items-center gap-3 px-4 py-3 text-ink font-semibold rounded-lg bg-white/60">
+					<i class="fa-regular fa-bell w-4 text-sky"></i> Notifications
 				</a>
-				<a href="customerprofilepage.html"
-					class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-					<i class="fa-regular fa-user"></i> Profile
+				<a href="customerprofilepage.html" class="flex items-center gap-3 px-4 py-3 text-ink/70 font-semibold rounded-lg hover:bg-white/40 hover:text-ink transition">
+					<i class="fa-regular fa-user w-4 text-sky"></i> Profile
 				</a>
 			</div>
 		</div>
-		<!-- Logout -->
-		<div class="flex justify-center">
-			<a href="../../index.html"
-				class="flex items-center gap-3 px-4 py-3 text-white font-bold rounded hover:bg-orange-500">
-				<i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
-			</a>
+		<div class="px-4">
+			<button onclick="window.location.href='../../index.html'" class="w-full flex items-center gap-3 px-4 py-3 text-ink/50 font-semibold rounded-lg hover:bg-white/40 hover:text-ink/80 transition">
+				<i class="fa-solid fa-arrow-right-from-bracket w-4 text-sky"></i> Logout
+			</button>
 		</div>
 	</nav>
 
 	<!-- Main -->
-	<main class="ml-56 p-10">
-		<!-- Header -->
-		<div class="mb-8">
-			<h1 class="text-4xl font-extrabold text-gray-800">Notifications</h1>
-			<p class="text-sm font-medium text-gray-500 mt-2">Stay updated with your latest booking activity</p>
+	<main id="mainContent" class="px-12 py-12 max-w-5xl transition-all duration-300 ease-in-out ml-60">
+		<div class="mb-10 pl-14">
+			<p class="text-brand text-sm font-semibold tracking-widest uppercase mb-2">Notifications</p>
+			<h1 class="font-serif text-4xl font-semibold text-ink">Stay in the loop</h1>
+			<p class="text-ink/50 mt-2">Updates on your bookings, as they happen.</p>
 		</div>
 
-		<!-- Notifications Grid -->
-		<div id="not-list" class="flex flex-col gap-6 w-[1440px] max-w-5xl mt-[20px]">
+		<div id="not-list" class="flex flex-col gap-4">
 			<!-- Cards will be inserted here -->
 		</div>
-
-		<script type="module">
-			import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
-
-			const supabaseUrl = "https://fawlfsukrqrucrrxrjvq.supabase.co";
-			const supabaseKey =
-				"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhd2xmc3VrcnFydWNycnhyanZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU0MzU2OTUsImV4cCI6MjA3MTAxMTY5NX0.KGH5SAJvCEhnz3NHdp6LeMgCvZp-nP1Tj6oIL32J6K8";
-			const supabase = createClient(supabaseUrl, supabaseKey);
-
-			// Get logged-in user from localStorage
-			const userData = JSON.parse(localStorage.getItem("user"));
-			if (!userData) {
-				window.location.href = "/login.html"; // redirect if not logged in
-			}
-
-			// Helper: get color for booking status
-			function getStatusColor(status) {
-				switch (status) {
-					case "Completed":
-						return "bg-green-100 text-green-700 border-green-300";
-					case "In Progress":
-						return "bg-yellow-100 text-yellow-700 border-yellow-300";
-					case "Pending":
-						return "bg-red-100 text-red-700 border-red-300";
-					default:
-						return "bg-gray-100 text-gray-700 border-gray-300";
-				}
-			}
-
-			async function loadNotifications() {
-				try {
-					let { data: notifications, error } = await supabase
-						.from("notification")
-						.select(`
-              notificationid,
-              title,
-              message,
-              booking:bookingid (
-                bookingid,
-                eventdate,
-                status
-              )
-            `)
-						.eq("userid", Number(userData.id))
-						.order("notificationid", { ascending: false });
-
-					if (error) {
-						console.error("Error fetching notifications:", error);
-						return;
-					}
-
-					const notList = document.getElementById("not-list");
-					notList.innerHTML = "";
-
-					notifications.forEach(notif => {
-						const status = notif.booking?.status || "Pending";
-						const card = document.createElement("div");
-						card.className =
-							"bg-white rounded-xl shadow hover:shadow-lg transition p-6 border flex flex-col justify-between";
-
-						card.innerHTML = `
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <h3 class="text-lg font-semibold text-gray-800">
-                    Booking Number: <span class="text-orange-600">#${notif.booking?.bookingid || "N/A"}</span>
-                  </h3>
-                  <span class="px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(status)}">
-                    ${status}
-                  </span>
-                </div>
-                <p class="text-sm text-gray-600 mb-1"><span class="font-semibold">Date:</span> ${notif.booking?.eventdate || "N/A"}</p>
-                <p class="text-base font-bold text-gray-800 mt-3">${notif.title}</p>
-                <p class="text-sm text-gray-600 mt-1">${notif.message}</p>
-              </div>
-              <p class="mt-4 text-xs text-gray-500">Receipient: <span class="font-medium">${userData.fullname}</span></p>
-            `;
-						notList.appendChild(card);
-					});
-				} catch (err) {
-					console.error("Unexpected error loading notifications:", err);
-				}
-			}
-
-			loadNotifications();
-		</script>
 	</main>
+
+	<script>
+		const sidebar = document.getElementById('sidebar');
+		const mainContent = document.getElementById('mainContent');
+		const toggleBtn = document.getElementById('sidebarToggle');
+		let isOpen = true;
+
+		toggleBtn.addEventListener('click', () => {
+			isOpen = !isOpen;
+			if (isOpen) {
+				sidebar.classList.remove('-translate-x-full');
+				mainContent.classList.add('ml-60');
+			} else {
+				sidebar.classList.add('-translate-x-full');
+				mainContent.classList.remove('ml-60');
+			}
+		});
+	</script>
+
+	<script type="module">
+		import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+		const supabaseUrl = "https://yjwtmuitoptjsiamkryo.supabase.co";
+		const supabaseKey = "sb_publishable_fvExjcXsRoXFFHTPyCSJ4Q_OmOb-FtL";
+		const supabase = createClient(supabaseUrl, supabaseKey);
+
+		const userData = JSON.parse(localStorage.getItem("user"));
+
+		function getStatusStyle(status) {
+			switch ((status || "").toLowerCase()) {
+				case "confirmed":
+					return "bg-sky/15 text-sky";
+				case "cancelled":
+					return "bg-tomato/10 text-tomato";
+				case "pending":
+					return "bg-apricot/40 text-ink";
+				default:
+					return "bg-ink/5 text-ink/50";
+			}
+		}
+
+		async function loadNotifications() {
+			try {
+				let { data: notifications, error } = await supabase
+					.from("notification")
+					.select(`
+            notificationid,
+            title,
+            message,
+            booking:bookingid (
+              bookingid,
+              eventdate,
+              status
+            )
+          `)
+					.eq("userid", Number(userData.id))
+					.order("notificationid", { ascending: false });
+
+				if (error) {
+					console.error("Error fetching notifications:", error);
+					return;
+				}
+
+				const notList = document.getElementById("not-list");
+				notList.innerHTML = "";
+
+				if (!notifications?.length) {
+					notList.innerHTML = `
+						<div class="text-center py-20 bg-white rounded-2xl border border-dashed border-ink/15">
+							<div class="w-16 h-16 rounded-full bg-sky/15 flex items-center justify-center mx-auto mb-4">
+								<i class="fa-regular fa-bell text-2xl text-sky"></i>
+							</div>
+							<h3 class="font-serif text-xl font-semibold text-ink mb-2">Nothing here yet</h3>
+							<p class="text-ink/50">You'll see updates about your bookings here.</p>
+						</div>
+					`;
+					return;
+				}
+
+				notifications.forEach(notif => {
+					const status = notif.booking?.status || "pending";
+					const card = document.createElement("div");
+					card.className = "bg-white rounded-2xl shadow-[0_2px_20px_rgba(42,42,38,0.06)] border border-ink/10 p-6";
+
+					card.innerHTML = `
+						<div class="flex items-center justify-between mb-3">
+							<h3 class="font-serif text-lg font-semibold text-ink">
+								Booking <span class="text-brand">#${notif.booking?.bookingid || "N/A"}</span>
+							</h3>
+							<span class="px-3 py-1 rounded-full text-xs font-semibold capitalize ${getStatusStyle(status)}">
+								${status}
+							</span>
+						</div>
+						<p class="text-sm text-ink/50 mb-3"><i class="fa-regular fa-calendar mr-1.5 text-sky"></i>${notif.booking?.eventdate || "N/A"}</p>
+						<p class="font-semibold text-ink">${notif.title}</p>
+						<p class="text-sm text-ink/60 mt-1">${notif.message}</p>
+					`;
+					notList.appendChild(card);
+				});
+			} catch (err) {
+				console.error("Unexpected error loading notifications:", err);
+			}
+		}
+
+		loadNotifications();
+	</script>
 </body>
 
 </html>
